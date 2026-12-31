@@ -1,12 +1,43 @@
 # Social Studio
 
-Social Studio is a project-scoped workflow for turning RSS articles and source papers into reviewed social posts. The first development iteration follows one path from intake to separate mock Facebook and LinkedIn deliveries.
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-## Run locally
+Social Studio is an open-source, self-hosted tool that turns RSS articles and PDF papers into branded social media posts. A person approves every post before it can be scheduled or published.
 
-Install Python 3.12 or later and Node.js 22 or later. From the project root, install the dependencies on first setup.
+It is built with Django and Next.js. You can try the whole workflow on your own machine with sample content and simulated publishing.
+
+| | | |
+| --- | --- | --- |
+| ![Featured news layout](design-templates/social-studio-kit/previews/featured-news.png) | ![Nepali headline layout](design-templates/social-studio-kit/previews/nepali-headline.png) | ![Bar chart layout](design-templates/social-studio-kit/previews/bar-chart.png) |
+
+*Three of the bundled layouts, shown with fictional sample content.*
+
+**Contents:** [Features](#features) · [Quick start](#quick-start) · [Configuration](#configuration) · [Templates](#templates) · [Live RSS](#live-rss) · [Social accounts](#connect-social-accounts) · [Publishing](#publishing-worker) · [Workspace access](#workspace-access) · [Development](#development) · [Contributing](#contributing) · [License](#license)
+
+## Features
+
+- **Separate workspaces.** Each project has its own sources, branding, templates, members and social accounts.
+- **RSS and PDF sources.** Import articles from approved feeds, or upload a text-based PDF and keep its page references.
+- **Branded templates.** Choose from 77 HTML layouts in English and Nepali and apply your logo, colors and fonts.
+- **Human approval.** Reviewers approve an exact revision. Editing the draft means it needs review again.
+- **Scheduled publishing.** Facebook and LinkedIn deliveries are tracked separately. Scheduled posts are simulated until you turn on live publishing.
+
+### Project status
+
+Social Studio is at an early stage (0.1.0). Know these limits before you rely on it:
+
+- SQLite is the only configured database.
+- PNG rendering works only in local demo mode. Live posts need a rendered PNG.
+- Live publishing supports Facebook Pages and LinkedIn. Instagram and TikTok accounts can be connected but not posted to.
+- Live social connections go through [Composio](https://composio.dev), a third-party service that needs its own account and API key.
+
+## Quick start
+
+You need Python 3.12 or later, Node.js 22 or later, and Git 2.29 or later (this repository uses Git's SHA-256 object format). No API keys are needed for the demo.
 
 ```sh
+git clone https://github.com/BuildLab-Nepal/piion-content_automator_for_social_media.git
+cd piion-content_automator_for_social_media
 python3 -m venv backend/.venv
 backend/.venv/bin/python -m pip install -r backend/requirements.txt
 npm --prefix frontend ci
@@ -24,6 +55,29 @@ backend/.venv/bin/python backend/manage.py seed_demo
 backend/.venv/bin/python backend/manage.py runserver 127.0.0.1:8000
 ```
 
+**Terminal 2 · Next.js frontend**
+
+From the project root, start Next.js on port 3000 with the local Django API as its proxy target.
+
+```sh
+SOCIAL_STUDIO_API_ORIGIN=http://127.0.0.1:8000 npm --prefix frontend run dev -- --port 3000
+```
+
+Open [Social Studio locally](http://127.0.0.1:3000). The demo signs you in with a local identity and uses SQLite, offline fixtures and mock publishing. Open the **biiQuiz** workspace to try the seeded feed, or upload a text-based PDF to exercise extraction and page references.
+
+With both terminals running, verify the frontend and the proxied API from a third terminal. The first command prints `200` and the second returns the workspace list as JSON. Press `Ctrl+C` in each server terminal when you finish.
+
+```sh
+curl -fsS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3000/
+curl -fsS http://127.0.0.1:3000/api/workspaces/
+```
+
+> [!WARNING]
+> `SOCIAL_STUDIO_DEMO=1` turns on Django debug mode and signs in local requests automatically. Use it only on your own machine, never on a public server.
+
+<details>
+<summary>Reuse an existing demo database</summary>
+
 If you already have a demo database at `output/demo/demo.sqlite3` and want its workspaces, make a working copy before running `migrate`. Replace the `SOCIAL_STUDIO_DB` export above with these commands, then run `migrate` and `runserver`. The copy already contains the demo data. Keep the printed path and use it as `SOCIAL_STUDIO_DB` on later runs to keep your changes.
 
 ```sh
@@ -33,66 +87,44 @@ export SOCIAL_STUDIO_DB="$demo_run_dir/demo.sqlite3"
 printf '%s\n' "$SOCIAL_STUDIO_DB"
 ```
 
-**Terminal 2 · Next.js frontend**
+</details>
 
-From the project root, start Next.js on port 3000 with the local Django API as its proxy target.
+## Configuration
 
-```sh
-SOCIAL_STUDIO_API_ORIGIN=http://127.0.0.1:8000 npm --prefix frontend run dev -- --port 3000
-```
-
-Open [Social Studio locally](http://127.0.0.1:3000). The demo uses a local identity, SQLite, offline fixtures and mock publishing. Open the **biiQuiz** workspace to try the seeded feed, or upload a text-based PDF to exercise extraction and page references.
-
-With both terminals running, verify the frontend and the proxied API from a third terminal. The first command prints `200` and the second returns the workspace list as JSON. Press `Ctrl+C` in each server terminal when you finish.
+The quick start needs only the variables shown in its commands. Set others in the backend process environment. In demo mode, the PNG rendering, Composio and live publishing settings can also go in `env/local.env`, which Git ignores:
 
 ```sh
-curl -fsS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3000/
-curl -fsS http://127.0.0.1:3000/api/workspaces/
+cp env/local.env.example env/local.env
 ```
 
-## Workspace access
-
-With demo authentication disabled, users sign in through **Account** using a Django session. Serve the studio and its `/api/` routes on the same HTTPS origin. Set `DJANGO_SECRET_KEY` and `SOCIAL_STUDIO_ALLOWED_HOSTS` for that environment, and apply migrations before serving traffic. Django must see the HTTPS request scheme and the public Host. If the API proxy rewrites the Host, set `SOCIAL_STUDIO_CSRF_TRUSTED_ORIGINS` to the public app origin, including `https://`.
-
-Use an existing Django account or provision one in `backend/.venv/bin/python backend/manage.py shell`. The password prompt keeps the value out of shell history.
-
-```python
-from getpass import getpass
-from django.contrib.auth import get_user_model
-from django.contrib.auth.password_validation import validate_password
-
-account = get_user_model()(username=input("Username: "))
-password = getpass()
-validate_password(password, account)
-account.set_password(password)
-account.save(force_insert=True)
-```
-
-Grant or revoke a role from the terminal using the same backend settings.
-
-```sh
-backend/.venv/bin/python backend/manage.py workspace_member PROJECT_SLUG USERNAME editor
-backend/.venv/bin/python backend/manage.py workspace_member PROJECT_SLUG USERNAME reviewer
-backend/.venv/bin/python backend/manage.py workspace_member PROJECT_SLUG USERNAME revoke
-```
-
-| Role | Workspace access |
+| Variable | Purpose |
 | --- | --- |
-| Owner | Edit content, decide reviews, schedule approved revisions, and manage publishing integrations |
-| Editor | Manage sources and templates, edit drafts, and submit revisions for approval |
-| Reviewer | Read workspace content, approve a submitted revision, or request changes on that revision |
+| `SOCIAL_STUDIO_DEMO` | `1` enables the local demo identity and debug mode |
+| `SOCIAL_STUDIO_DB` | SQLite database path. Defaults to `backend/local.sqlite3` |
+| `SOCIAL_STUDIO_API_ORIGIN` | Django address used by the Next.js proxy. Defaults to `http://127.0.0.1:8000` |
+| `DJANGO_SECRET_KEY` | Required when demo mode is off |
+| `SOCIAL_STUDIO_ALLOWED_HOSTS` | Comma-separated public hostnames when demo mode is off |
+| `SOCIAL_STUDIO_CSRF_TRUSTED_ORIGINS` | Comma-separated public origins, including `https://` |
+| `SOCIAL_STUDIO_RSS_ALLOWED_HOSTS` | Comma-separated hostnames that feeds may be fetched from |
+| `SOCIAL_STUDIO_RENDER_PNG` | `1` enables PNG rendering in demo mode |
+| `SOCIAL_STUDIO_CHROMIUM_CHANNEL` | Browser channel for rendering, such as `chrome` |
+| `SOCIAL_STUDIO_BACKGROUND_RENDER` | `1` renders drafts with a separate worker |
+| `COMPOSIO_API_KEY` | Enables social account connections |
+| `SOCIAL_STUDIO_LIVE_PUBLISH` | `1` lets the publishing worker send real posts. It does not affect LinkedIn's **Publish approved PNG now** |
 
-Existing project creators keep their owner role. Membership changes take effect on the next request.
+Platform-specific settings are listed under [Connect social accounts](#connect-social-accounts). The example file also lists settings for planned features, such as PostgreSQL and Celery, which the backend does not read yet.
 
-## Find the HTML
+## Templates
 
-The HTML lives in [design-templates](design-templates/).
+Templates are plain HTML files in [design-templates](design-templates/). These three are good starting points:
 
 - [News & updates](design-templates/news-card.html) and [sample values](design-templates/news-card.fixture.json)
 - [Educational tips](design-templates/tip-card.html)
 - [Statistics & insights](design-templates/insight-card.html)
 
 Open **Templates** to browse the 77-layout [editorial collection](design-templates/social-studio-kit/README.md) by category or format. Every layout has a rendered sample. Choose a layout, project accent color, and supported format, then select **Use this layout**. Each saved version retains its original HTML. The collection also ships an [offline gallery](design-templates/social-studio-kit/gallery.html) and [editorial reference report](design-templates/social-studio-kit/RESEARCH.md).
+
+### Render PNG previews
 
 For real PNG previews in the local demo, install the optional renderer, then start Django with rendering enabled. The example uses installed Chrome.
 
@@ -111,7 +143,7 @@ SOCIAL_STUDIO_DEMO=1 SOCIAL_STUDIO_RENDER_PNG=1 SOCIAL_STUDIO_BACKGROUND_RENDER=
   SOCIAL_STUDIO_CHROMIUM_CHANNEL=chrome backend/.venv/bin/python backend/manage.py render_drafts --limit 10
 ```
 
-## Try live RSS
+## Live RSS
 
 In **Sources & papers**, add the RSS feed `https://www.nasa.gov/news-release/feed/`, or choose your project's own RSS or Atom feed. Set `SOCIAL_STUDIO_RSS_ALLOWED_HOSTS` in the backend process environment to a comma-separated list of approved site hostnames, for example `blog.example.com,news.example.org`. Use each site's final public HTTPS feed URL on port 443. Feed requests require an exact host match and do not follow redirects. Imported items keep same-site article links for attribution.
 
@@ -158,7 +190,7 @@ Choose the verified personal profile or an existing configured LinkedIn author i
 
 To reauthorize an existing configured author, open **Integrations → LinkedIn → Previously configured LinkedIn author**. [Composio LinkedIn setup guide](https://docs.composio.dev/toolkits/linkedin)
 
-Submit a rendered draft to **Approval Queue** and approve its exact revision. On the next screen, **Publish approved PNG now** sends that revision and caption to the displayed LinkedIn author after explicit confirmation. **Schedule mock deliveries** exercises the separate mock queue. If a live send has an unconfirmed outcome, inspect LinkedIn before sending another draft. Live publishing here is immediate and LinkedIn-only.
+Submit a rendered draft to **Approval Queue** and approve its exact revision. On the next screen, **Publish approved PNG now** sends that revision and caption to the displayed LinkedIn author after explicit confirmation. This is a real post, even when `SOCIAL_STUDIO_LIVE_PUBLISH` is off. **Schedule mock deliveries** exercises the separate mock queue. If a live send has an unconfirmed outcome, inspect LinkedIn before sending another draft. This button is LinkedIn-only.
 
 ### Existing Facebook bindings
 
@@ -180,7 +212,7 @@ Example `SOCIAL_STUDIO_FACEBOOK_BINDINGS` with placeholder values:
 }
 ```
 
-Open **Integrations → Facebook** as each workspace owner to verify its assigned Page. Facebook and LinkedIn deliveries are simulated unless live publishing is on (see [Publishing worker](#publishing-worker)). Instagram and TikTok support account management in this release.
+Open **Integrations → Facebook** as each workspace owner to verify its assigned Page. Scheduled Facebook and LinkedIn deliveries are simulated unless live publishing is on (see [Publishing worker](#publishing-worker)). Instagram and TikTok support account management in this release.
 
 ## Publishing worker
 
@@ -212,9 +244,61 @@ When live publishing is on:
 
 Each delivery is claimed atomically, so two workers never send it twice. If the connection check itself is unavailable, nothing is sent and the worker tries again on the next pass, up to 3 attempts. Stored errors use fixed wording and never include provider replies or tokens. `dispatch_mock` still records simulated results and never contacts a provider.
 
-## Verify an iteration
+## Workspace access
 
-Use a disposable development database before running the smoke check. It creates a workspace and two mock jobs.
+With demo authentication disabled, users sign in through **Account** using a Django session. Serve the studio and its `/api/` routes on the same HTTPS origin. Set `DJANGO_SECRET_KEY` and `SOCIAL_STUDIO_ALLOWED_HOSTS` for that environment, and apply migrations before serving traffic. Django must see the HTTPS request scheme and the public Host. If the API proxy rewrites the Host, set `SOCIAL_STUDIO_CSRF_TRUSTED_ORIGINS` to the public app origin, including `https://`.
+
+Use an existing Django account or provision one in `backend/.venv/bin/python backend/manage.py shell`. The password prompt keeps the value out of shell history.
+
+```python
+from getpass import getpass
+from django.contrib.auth import get_user_model
+from django.contrib.auth.password_validation import validate_password
+
+account = get_user_model()(username=input("Username: "))
+password = getpass()
+validate_password(password, account)
+account.set_password(password)
+account.save(force_insert=True)
+```
+
+Grant or revoke a role from the terminal using the same backend settings.
+
+```sh
+backend/.venv/bin/python backend/manage.py workspace_member PROJECT_SLUG USERNAME editor
+backend/.venv/bin/python backend/manage.py workspace_member PROJECT_SLUG USERNAME reviewer
+backend/.venv/bin/python backend/manage.py workspace_member PROJECT_SLUG USERNAME revoke
+```
+
+| Role | Workspace access |
+| --- | --- |
+| Owner | Edit content, decide reviews, schedule approved revisions, and manage publishing integrations |
+| Editor | Manage sources and templates, edit drafts, and submit revisions for approval |
+| Reviewer | Read workspace content, approve a submitted revision, or request changes on that revision |
+
+Existing project creators keep their owner role. Membership changes take effect on the next request.
+
+## Development
+
+| Path | Contents |
+| --- | --- |
+| [backend/](backend/) | Django REST API, workers, migrations and tests |
+| [frontend/](frontend/) | Next.js app |
+| [design-templates/](design-templates/) | HTML layouts, previews and the template contract |
+| [scripts/](scripts/) | End-to-end smoke test |
+| [env/](env/) | Example environment file and agent role definitions |
+
+Run the backend tests, check for missing migrations and build the frontend from the project root:
+
+```sh
+SOCIAL_STUDIO_DEMO=1 backend/.venv/bin/python backend/manage.py test pipeline
+SOCIAL_STUDIO_DEMO=1 backend/.venv/bin/python backend/manage.py makemigrations --check --dry-run
+npm --prefix frontend run build
+```
+
+### Smoke test
+
+With both servers running against a disposable database, run the smoke test. It creates a workspace and two mock jobs.
 
 ```sh
 python3 scripts/smoke_test.py
@@ -228,9 +312,7 @@ To demonstrate mock delivery without waiting for the scheduled time, run the fol
 SOCIAL_STUDIO_DEMO=1 backend/.venv/bin/python backend/manage.py dispatch_mock --include-future
 ```
 
-[Technical implementation handoff](IMPLEMENTATION.md) covers the target architecture, HTML templates, project management, and integrations. [Project checkpoint](project-memory/STATUS.md) records verified behavior and the next unfinished slice. Codex and Claude Code share the same checkpoint and iteration instructions through [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md).
-
-## Claude briefs
+### Prepare briefs with a coding agent
 
 Claude Code (and Codex) can prepare a content brief for each source item waiting in a project's pipeline. In Claude Code, from the repo root, run:
 
@@ -241,3 +323,29 @@ Claude Code (and Codex) can prepare a content brief for each source item waiting
 ```
 
 The skill in `.agents/skills/prepare-context/` reads the queue with `manage.py brief_queue`, fetches each article to ground the brief, and saves it with `manage.py save_brief` against the local demo database. It never schedules or publishes. Review the briefs, attach the template and approve them on the Pipeline page (http://127.0.0.1:3000/#pipeline).
+
+### Further reading
+
+- [Implementation guide](IMPLEMENTATION.md): target architecture, API and data model
+- [Product plan](plan.md): scope and planned features
+- [Project checkpoint](project-memory/STATUS.md): verified behavior and the next piece of work
+- [Agent instructions](AGENTS.md): shared rules for Codex and Claude Code
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome.
+
+1. For anything larger than a small fix, [open an issue](https://github.com/BuildLab-Nepal/piion-content_automator_for_social_media/issues) first so the approach can be discussed.
+2. Fork the repository and create a branch for one focused change.
+3. Add or update tests when behavior changes, then run the checks under [Development](#development).
+4. Open a pull request that explains the change and how you tested it. Include screenshots for interface changes.
+
+New or changed layouts must follow the [template contract](design-templates/social-studio-kit/README.md#template-contract). Use simulated publishing while developing, and never commit API keys, `env/local.env`, databases or uploaded papers.
+
+### Report a security issue
+
+Please don't post vulnerability details in a public issue. Open an issue that asks the maintainers for a private contact, and leave the details out.
+
+## License
+
+Social Studio is licensed under the [Apache License 2.0](LICENSE). Unless you state otherwise, contributions you submit are covered by the same license.

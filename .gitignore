@@ -6,12 +6,17 @@ env/*.env
 
 # Python
 .venv/
+.venv-*/
 venv/
 __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .coverage
+.coverage.*
+coverage.xml
 htmlcov/
 *.egg-info/
 dist/
@@ -21,6 +26,10 @@ build/
 node_modules/
 .next/
 out/
+next-env.d.ts
+*.tsbuildinfo
+.turbo/
+.vercel/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
@@ -28,14 +37,21 @@ yarn-error.log*
 
 # Application output and local databases
 output/
-backend/*.sqlite3
-backend/*.sqlite3-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.log
 
 # Editor and OS files
 .DS_Store
+Thumbs.db
 .idea/
 .vscode/
+*.swp
+*~
 
 # Local assistant settings
 CLAUDE.local.md
 .claude/settings.local.json
+.claude/worktrees/
+.codex/*.local.*
