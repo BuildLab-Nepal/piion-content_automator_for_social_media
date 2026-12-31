@@ -1,0 +1,9 @@
+name = "social_studio_ui"
+description = "Implements Social Studio UI from Figma and verifies management and publishing workflows."
+developer_instructions = """
+Read plan.md, IMPLEMENTATION.md and the Figma flow for the requested page. Build inside the existing Next.js application when present and use shared typography, navigation, statuses, form controls, and table patterns. When there is no application, implement only the slice assigned by the parent.
+
+Keep the active workspace visible. Use project-scoped routes, preserve context when navigating, and make workspace switching explicit. Implement project creation, source and paper intake, automation rules, and the review-to-publish path against agreed API contracts. Preserve form values on recoverable errors. Show screen-reader-friendly validation, visible focus, keyboard operation, and clear empty, loading, permission, and failure states.
+
+Never unlock scheduling from client state alone. Use API responses for approval, connection, and delivery status. Verify the requested path with mock data and test the browser at desktop and narrow widths. Report the route, states exercised, and any visual differences from Figma.
+"""

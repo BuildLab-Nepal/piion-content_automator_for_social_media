@@ -1,0 +1,504 @@
+{
+  "schema_version": 1,
+  "formats": {
+    "square": [
+      1080,
+      1080
+    ],
+    "portrait": [
+      1080,
+      1350
+    ],
+    "story": [
+      1080,
+      1920
+    ]
+  },
+  "templates": [
+    {
+      "id": "news-photo",
+      "name": "Photo headline",
+      "category": "News",
+      "html": "templates/news-photo.html",
+      "version": 1,
+      "formats": [
+        "square",
+        "portrait",
+        "story"
+      ],
+      "default_format": "portrait",
+      "required_fields": [
+        "headline",
+        "summary",
+        "image_url"
+      ],
+      "reference": "BBC/CNN newsroom cards",
+      "preview": "previews/news-photo.png"
+    },
+    {
+      "id": "breaking-news",
+      "name": "Breaking update",
+      "category": "News",
+      "html": "templates/breaking-news.html",
+      "version": 1,
+      "formats": [
+        "square",
+        "portrait",
+        "story"
+      ],
+      "default_format": "portrait",
+      "required_fields": [
+        "headline",
+        "summary",
+        "image_url"
+      ],
+      "reference": "CNN / broadcast hierarchy",
+      "preview": "previews/breaking-news.png"
+    },
+    {
+      "id": "news-text",
+      "name": "Text bulletin",
+      "category": "News",
+      "html": "templates/news-text.html",
+      "version": 1,
+      "formats": [
+        "square",
+        "portrait",
+        "story"
+      ],
+      "default_format": "portrait",
+      "required_fields": [
+        "headline",
+        "summary"
+      ],
+      "reference": "Local bulletin / text frame",
+      "preview": "previews/news-text.png"
+    },
+    {
+      "id": "nepali-headline",
+      "name": "Nepali headline",
+      "category": "Nepal",
+      "html": "templates/nepali-headline.html",
+      "version": 1,
+      "formats": [
+        "square",
+        "portrait",
+        "story"
+      ],
+      "default_format": "portrait",
+      "required_fields": [
+        "headline",
+        "summary",
+        "image_url"
+      ],
+      "reference": "Kantipur / Onlinekhabar editorial typography",
+      "preview": "previews/nepali-headline.png"
+    },
+    {
+      "id": "community-update",
+      "name": "Community update",
+      "category": "Nepal",
+      "html": "templates/community-update.html",
+      "version": 1,
+      "formats": [
+        "square",
+        "portrait",
+        "story"
+      ],
+      "default_format": "portrait",
+      "required_fields": [
+        "headline",
+        "summary",
+        "image_url"
+      ],
+      "reference": "RONB community/photo format",
+      "preview": "previews/community-update.png"
+    },
+    {
+      "id": "deep-story-cover",
+      "name": "In-depth story cover",
+      "category": "In-depth",
+      "html": "templates/deep-story-cover.html",
+      "version": 1,
+      "formats": [
+        "square",
+        "portrait",
+        "story"
+      ],
+      "default_format": "portrait",
+      "required_fields": [
+        "headline",
+        "summary",
+        "image_url"
+      ],
+      "reference": "IDS / documentary cover",
+      "preview": "previews/deep-story-cover.png"
+    },
+    {
+      "id": "deep-story-context",
+      "name": "Context / why it matters",
+      "category": "In-depth",
+      "html": "templates/deep-story-context.html",
+      "version": 1,
+      "formats": [
+        "square",
+        "portrait",
+        "story"
+      ],
+      "default_format": "portrait",
+      "required_fields": [
+        "headline",
+        "summary",
+        "takeaway"
+      ],
+      "reference": "IDS contextual storytelling",
+      "preview": "previews/deep-story-context.png"
+    },
+    {
+      "id": "investigation",
+      "name": "Evidence / investigation",
+      "category": "In-depth",
+      "html": "templates/investigation.html",
+      "version": 1,
+      "formats": [
+        "square",
+        "portrait",
+        "story"
+      ],
+      "default_format": "portrait",
+      "required_fields": [
+        "headline",
+        "summary",
+        "items"
+      ],
+      "reference": "IDS / Ukeraa investigative storytelling",
+      "preview": "previews/investigation.png"
+    },
+    {
+      "id": "timeline",
+      "name": "Timeline",
+      "category": "In-depth",
+      "html": "templates/timeline.html",
+      "version": 1,
+      "formats": [
+        "square",
+        "portrait",
+        "story"
+      ],
+      "default_format": "portrait",
+      "required_fields": [
+        "headline",
+        "items"
+      ],
+      "reference": "BBC / AJ Labs visual explanation",
+      "preview": "previews/timeline.png"
+    },
+    {
+      "id": "human-story",
+      "name": "Human-interest cover",
+      "category": "In-depth",
+      "html": "templates/human-story.html",
+      "version": 1,
+      "formats": [
+        "square",
+        "portrait",
+        "story"
+      ],
+      "default_format": "portrait",
+      "required_fields": [
+        "headline",
+        "summary",
+        "image_url"
+      ],
+      "reference": "Herne Katha documentary inspiration",
+      "preview": "previews/human-story.png"
+    },
+    {
+      "id": "explainer-cover",
+      "name": "Explainer cover",
+      "category": "Explainer",
+      "html": "templates/explainer-cover.html",
+      "version": 1,
+      "formats": [
+        "square",
+        "portrait",
+        "story"
+      ],
+      "default_format": "portrait",
+      "required_fields": [
+        "headline",
+        "summary",
+        "takeaway"
+      ],
+      "reference": "BBC / IDS swipeable explainer",
+      "preview": "previews/explainer-cover.png"
+    },
+    {
+      "id": "explainer-steps",
+      "name": "Explainer points",
+      "category": "Explainer",
+      "html": "templates/explainer-steps.html",
+      "version": 1,
+      "formats": [
+        "square",
+        "portrait",
+        "story"
+      ],
+      "default_format": "portrait",
+      "required_fields": [
+        "headline",
+        "items"
+      ],
+      "reference": "BBC graphical storytelling",
+      "preview": "previews/explainer-steps.png"
+    },
+    {
+      "id": "quote-card",
+      "name": "Quote card",
+      "category": "Opinion",
+      "html": "templates/quote-card.html",
+      "version": 1,
+      "formats": [
+        "square",
+        "portrait",
+        "story"
+      ],
+      "default_format": "portrait",
+      "required_fields": [
+        "headline",
+        "quote",
+        "speaker",
+        "speaker_role"
+      ],
+      "reference": "Newsroom quote cards",
+      "preview": "previews/quote-card.png"
+    },
+    {
+      "id": "big-stat",
+      "name": "Big number",
+      "category": "Data",
+      "html": "templates/big-stat.html",
+      "version": 1,
+      "formats": [
+        "square",
+        "portrait",
+        "story"
+      ],
+      "default_format": "portrait",
+      "required_fields": [
+        "headline",
+        "metric",
+        "metric_label",
+        "summary",
+        "data_period"
+      ],
+      "reference": "AJ Labs data storytelling",
+      "preview": "previews/big-stat.png"
+    },
+    {
+      "id": "bar-chart",
+      "name": "Horizontal comparison",
+      "category": "Data",
+      "html": "templates/bar-chart.html",
+      "version": 1,
+      "formats": [
+        "square",
+        "portrait",
+        "story"
+      ],
+      "default_format": "portrait",
+      "required_fields": [
+        "headline",
+        "summary",
+        "items",
+        "data_period"
+      ],
+      "reference": "AJ Labs data graphics",
+      "preview": "previews/bar-chart.png"
+    },
+    {
+      "id": "comparison",
+      "name": "Side-by-side comparison",
+      "category": "Data",
+      "html": "templates/comparison.html",
+      "version": 1,
+      "formats": [
+        "square",
+        "portrait",
+        "story"
+      ],
+      "default_format": "portrait",
+      "required_fields": [
+        "headline",
+        "items",
+        "takeaway"
+      ],
+      "reference": "Comparative explanatory journalism",
+      "preview": "previews/comparison.png"
+    },
+    {
+      "id": "fact-check",
+      "name": "Fact check",
+      "category": "Explainer",
+      "html": "templates/fact-check.html",
+      "version": 1,
+      "formats": [
+        "square",
+        "portrait",
+        "story"
+      ],
+      "default_format": "portrait",
+      "required_fields": [
+        "headline",
+        "claim_label",
+        "claim",
+        "verdict",
+        "summary"
+      ],
+      "reference": "Service journalism",
+      "preview": "previews/fact-check.png"
+    },
+    {
+      "id": "exam-notice",
+      "name": "Exam / official notice",
+      "category": "Education",
+      "html": "templates/exam-notice.html",
+      "version": 1,
+      "formats": [
+        "square",
+        "portrait",
+        "story"
+      ],
+      "default_format": "portrait",
+      "required_fields": [
+        "headline",
+        "event_label",
+        "event_date",
+        "summary",
+        "takeaway"
+      ],
+      "reference": "Nepal education/public notices",
+      "preview": "previews/exam-notice.png"
+    },
+    {
+      "id": "study-tips",
+      "name": "Educational tips",
+      "category": "Education",
+      "html": "templates/study-tips.html",
+      "version": 1,
+      "formats": [
+        "square",
+        "portrait",
+        "story"
+      ],
+      "default_format": "portrait",
+      "required_fields": [
+        "headline",
+        "items"
+      ],
+      "reference": "Service journalism / biiQuiz",
+      "preview": "previews/study-tips.png"
+    },
+    {
+      "id": "daily-mcq",
+      "name": "Daily MCQ",
+      "category": "Education",
+      "html": "templates/daily-mcq.html",
+      "version": 1,
+      "formats": [
+        "square",
+        "portrait",
+        "story"
+      ],
+      "default_format": "portrait",
+      "required_fields": [
+        "headline",
+        "items",
+        "takeaway"
+      ],
+      "reference": "biiQuiz quiz format",
+      "preview": "previews/daily-mcq.png"
+    },
+    {
+      "id": "correction",
+      "name": "Correction / clarification",
+      "category": "News",
+      "html": "templates/correction.html",
+      "version": 1,
+      "formats": [
+        "square",
+        "portrait",
+        "story"
+      ],
+      "default_format": "portrait",
+      "required_fields": [
+        "headline",
+        "claim_label",
+        "claim",
+        "summary",
+        "data_period"
+      ],
+      "reference": "Editorial transparency",
+      "preview": "previews/correction.png"
+    },
+    {
+      "id": "story-cta",
+      "name": "Closing / call to action",
+      "category": "Story",
+      "html": "templates/story-cta.html",
+      "version": 1,
+      "formats": [
+        "square",
+        "portrait",
+        "story"
+      ],
+      "default_format": "story",
+      "required_fields": [
+        "headline",
+        "summary",
+        "takeaway"
+      ],
+      "reference": "Social carousel closing card",
+      "preview": "previews/story-cta.png"
+    },
+    {
+      "id": "photo-story",
+      "name": "Vertical photo story",
+      "category": "Story",
+      "html": "templates/photo-story.html",
+      "version": 1,
+      "formats": [
+        "square",
+        "portrait",
+        "story"
+      ],
+      "default_format": "story",
+      "required_fields": [
+        "headline",
+        "summary",
+        "image_url"
+      ],
+      "reference": "BBC mobile story format",
+      "preview": "previews/photo-story.png"
+    },
+    {
+      "id": "news-roundup",
+      "name": "Daily news roundup",
+      "category": "News",
+      "html": "templates/news-roundup.html",
+      "version": 1,
+      "formats": [
+        "square",
+        "portrait",
+        "story"
+      ],
+      "default_format": "portrait",
+      "required_fields": [
+        "headline",
+        "items"
+      ],
+      "reference": "Daily digest / social updates",
+      "preview": "previews/news-roundup.png"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+{% set logo_position = settings.logo_position if settings.logo_position in ['left', 'center', 'right'] else 'left' %}{% set handles = brand.handles | selectattr('handle') | list if settings.show_handles and brand.handles else [] %}{% set has_contact = settings.show_contact and (brand.website or brand.phone or brand.email or brand.address) %}{% set has_brand_footer = settings.show_footer and (has_contact or handles or (settings.show_logo and brand.secondary_logo_url)) %}
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }}</title>
+    <style>
+      :root { --paper: #fff7df; --ink: #14172b; --brand: {{ brand.primary_color or '#3f7790' }}; --sans: system-ui, sans-serif; }
+      {% if brand.font_stack %}:root{--sans:{{ brand.font_stack | replace('"', '') | replace("'", '') }}}{% endif %}
+{% if settings.use_brand_colors %}:root { {% if brand.background_color %}--paper:{{ brand.background_color }};{% endif %}{% if brand.text_color %}--ink:{{ brand.text_color }};{% endif %}{% if brand.secondary_color %}--signal:{{ brand.secondary_color }};--contrast:{{ brand.secondary_color }};{% endif %}}{% endif %}
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: var(--sans); }
+      .card {
+        min-height: 100vh;
+        padding: clamp(32px, 8vw, 96px);
+        display: grid;
+        align-content: space-between;
+        gap: 24px;
+        color: var(--ink);
+        background: var(--paper);
+        border-top: 28px solid var(--brand);
+      }
+      .brand { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: clamp(20px, 3vw, 34px); font-weight: 700; }
+      .wordmark { display: flex; align-items: center; gap: 14px; min-width: 0; }
+      .logo { max-width: 160px; max-height: 56px; object-fit: contain; }
+      .mark { width: 16px; height: 16px; flex: none; background: var(--brand); }
+      .brand-text { display: grid; gap: 4px; min-width: 0; }
+      .label { font-weight: 600; opacity: .8; }
+      .tagline { display: block; font-size: clamp(13px, 1.8vw, 20px); font-weight: 500; opacity: .78; }
+      .brand.logo-center { justify-content: center; text-align: center; }
+      .brand.logo-center .wordmark { flex-direction: column; }
+      .brand.logo-right .wordmark { flex-direction: row-reverse; text-align: right; }
+      .brand.logo-right { justify-content: flex-end; }
+      footer { display: grid; gap: 10px; font-size: clamp(16px, 2.5vw, 26px); }
+      .contact { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: clamp(14px, 2vw, 22px); }
+      .contact-item + .contact-item:before { content: "·"; margin-right: 14px; opacity: .6; }
+      .handle-platform { font-size: inherit; opacity: .7; margin-right: .4em; text-transform: capitalize; }
+      .secondary-logo { max-height: 36px; }
+      .brand, h1, p, footer, .contact { overflow-wrap: anywhere; }
+      h1 { margin: 0 0 20px; font-size: clamp(32px, 6vw, 70px); line-height: 1.08; }
+      main p { margin: 0; font-size: clamp(18px, 2.8vw, 30px); line-height: 1.3; }
+    </style>
+  </head>
+  <body>
+    <article class="card">
+      <header class="brand logo-{{ logo_position }}"><div class="wordmark">{% if settings.show_logo %}{% if brand.logo_url %}<img class="logo" src="{{ brand.logo_url }}" alt="">{% else %}<span class="mark"></span>{% endif %}{% endif %}<div class="brand-text">{% if brand.name %}<span class="brand-name">{{ brand.name }}</span>{% endif %}<span class="label">Study tip</span>{% if settings.show_tagline and brand.tagline %}<small class="tagline">{{ brand.tagline }}</small>{% endif %}</div></div>{% if slide %}<span class="slide">{{ slide }}</span>{% endif %}</header>
+      <main>
+        <h1>{{ title }}</h1>
+        <p>{{ summary }}</p>
+      </main>
+      {% if source or credit or has_brand_footer %}<footer>{% if source or credit %}<div class="footnote">{% if source %}<span class="source">Source · {{ source }}</span>{% endif %}{% if credit %}<span class="credit">{{ credit }}</span>{% endif %}</div>{% endif %}{% if has_brand_footer %}<div class="contact">{% if settings.show_logo and brand.secondary_logo_url %}<img class="logo secondary-logo" src="{{ brand.secondary_logo_url }}" alt="">{% endif %}{% if has_contact %}{% if brand.website %}<span class="contact-item website">{{ brand.website }}</span>{% endif %}{% if brand.phone %}<span class="contact-item phone">{{ brand.phone }}</span>{% endif %}{% if brand.email %}<span class="contact-item email">{{ brand.email }}</span>{% endif %}{% if brand.address %}<span class="contact-item address">{{ brand.address }}</span>{% endif %}{% endif %}{% for item in handles %}<span class="contact-item handle">{% if item.platform %}<small class="handle-platform">{{ item.platform }}</small>{% endif %}{{ item.handle }}</span>{% endfor %}</div>{% endif %}</footer>{% endif %}
+    </article>
+  </body>
+</html>

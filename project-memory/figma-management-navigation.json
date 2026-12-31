@@ -1,0 +1,520 @@
+{
+  "screens": [
+    {
+      "name": "Overview",
+      "id": "8:56",
+      "width": 1280,
+      "height": 820
+    },
+    {
+      "name": "Projects",
+      "id": "8:189",
+      "width": 1280,
+      "height": 820
+    },
+    {
+      "name": "Add project",
+      "id": "8:323",
+      "width": 1280,
+      "height": 820
+    },
+    {
+      "name": "Project setup",
+      "id": "8:419",
+      "width": 1280,
+      "height": 820
+    },
+    {
+      "name": "Sources & papers",
+      "id": "8:534",
+      "width": 1280,
+      "height": 820
+    },
+    {
+      "name": "Add source",
+      "id": "8:675",
+      "width": 1280,
+      "height": 820
+    },
+    {
+      "name": "Source checks",
+      "id": "8:778",
+      "width": 1280,
+      "height": 820
+    }
+  ],
+  "links": [
+    {
+      "nodeId": "8:62",
+      "target": "Projects"
+    },
+    {
+      "nodeId": "8:70",
+      "target": "Projects"
+    },
+    {
+      "nodeId": "8:73",
+      "target": "Sources & papers"
+    },
+    {
+      "nodeId": "8:76",
+      "target": "Content Inbox"
+    },
+    {
+      "nodeId": "8:79",
+      "target": "Content Studio"
+    },
+    {
+      "nodeId": "8:82",
+      "target": "Templates"
+    },
+    {
+      "nodeId": "8:85",
+      "target": "Media Library"
+    },
+    {
+      "nodeId": "8:88",
+      "target": "Approval Queue"
+    },
+    {
+      "nodeId": "8:91",
+      "target": "Calendar"
+    },
+    {
+      "nodeId": "8:94",
+      "target": "Publishing"
+    },
+    {
+      "nodeId": "8:97",
+      "target": "Automation"
+    },
+    {
+      "nodeId": "8:100",
+      "target": "Analytics"
+    },
+    {
+      "nodeId": "8:103",
+      "target": "Integrations"
+    },
+    {
+      "nodeId": "8:106",
+      "target": "Settings"
+    },
+    {
+      "nodeId": "8:121",
+      "target": "Content Inbox"
+    },
+    {
+      "nodeId": "8:181",
+      "target": "Integrations"
+    },
+    {
+      "nodeId": "8:200",
+      "target": "Overview"
+    },
+    {
+      "nodeId": "8:206",
+      "target": "Sources & papers"
+    },
+    {
+      "nodeId": "8:209",
+      "target": "Content Inbox"
+    },
+    {
+      "nodeId": "8:212",
+      "target": "Content Studio"
+    },
+    {
+      "nodeId": "8:215",
+      "target": "Templates"
+    },
+    {
+      "nodeId": "8:218",
+      "target": "Media Library"
+    },
+    {
+      "nodeId": "8:221",
+      "target": "Approval Queue"
+    },
+    {
+      "nodeId": "8:224",
+      "target": "Calendar"
+    },
+    {
+      "nodeId": "8:227",
+      "target": "Publishing"
+    },
+    {
+      "nodeId": "8:230",
+      "target": "Automation"
+    },
+    {
+      "nodeId": "8:233",
+      "target": "Analytics"
+    },
+    {
+      "nodeId": "8:236",
+      "target": "Integrations"
+    },
+    {
+      "nodeId": "8:239",
+      "target": "Settings"
+    },
+    {
+      "nodeId": "8:254",
+      "target": "Add project"
+    },
+    {
+      "nodeId": "8:317",
+      "target": "Settings"
+    },
+    {
+      "nodeId": "8:329",
+      "target": "Projects"
+    },
+    {
+      "nodeId": "8:334",
+      "target": "Overview"
+    },
+    {
+      "nodeId": "8:337",
+      "target": "Projects"
+    },
+    {
+      "nodeId": "8:340",
+      "target": "Sources & papers"
+    },
+    {
+      "nodeId": "8:343",
+      "target": "Content Inbox"
+    },
+    {
+      "nodeId": "8:346",
+      "target": "Content Studio"
+    },
+    {
+      "nodeId": "8:349",
+      "target": "Templates"
+    },
+    {
+      "nodeId": "8:352",
+      "target": "Media Library"
+    },
+    {
+      "nodeId": "8:355",
+      "target": "Approval Queue"
+    },
+    {
+      "nodeId": "8:358",
+      "target": "Calendar"
+    },
+    {
+      "nodeId": "8:361",
+      "target": "Publishing"
+    },
+    {
+      "nodeId": "8:364",
+      "target": "Automation"
+    },
+    {
+      "nodeId": "8:367",
+      "target": "Analytics"
+    },
+    {
+      "nodeId": "8:370",
+      "target": "Integrations"
+    },
+    {
+      "nodeId": "8:373",
+      "target": "Settings"
+    },
+    {
+      "nodeId": "8:411",
+      "target": "Projects"
+    },
+    {
+      "nodeId": "8:417",
+      "target": "Project setup"
+    },
+    {
+      "nodeId": "8:425",
+      "target": "Projects"
+    },
+    {
+      "nodeId": "8:430",
+      "target": "Overview"
+    },
+    {
+      "nodeId": "8:433",
+      "target": "Projects"
+    },
+    {
+      "nodeId": "8:436",
+      "target": "Sources & papers"
+    },
+    {
+      "nodeId": "8:439",
+      "target": "Content Inbox"
+    },
+    {
+      "nodeId": "8:442",
+      "target": "Content Studio"
+    },
+    {
+      "nodeId": "8:445",
+      "target": "Templates"
+    },
+    {
+      "nodeId": "8:448",
+      "target": "Media Library"
+    },
+    {
+      "nodeId": "8:451",
+      "target": "Approval Queue"
+    },
+    {
+      "nodeId": "8:454",
+      "target": "Calendar"
+    },
+    {
+      "nodeId": "8:457",
+      "target": "Publishing"
+    },
+    {
+      "nodeId": "8:460",
+      "target": "Automation"
+    },
+    {
+      "nodeId": "8:463",
+      "target": "Analytics"
+    },
+    {
+      "nodeId": "8:466",
+      "target": "Integrations"
+    },
+    {
+      "nodeId": "8:469",
+      "target": "Settings"
+    },
+    {
+      "nodeId": "8:526",
+      "target": "Projects"
+    },
+    {
+      "nodeId": "8:532",
+      "target": "Sources & papers"
+    },
+    {
+      "nodeId": "8:540",
+      "target": "Projects"
+    },
+    {
+      "nodeId": "8:545",
+      "target": "Overview"
+    },
+    {
+      "nodeId": "8:548",
+      "target": "Projects"
+    },
+    {
+      "nodeId": "8:554",
+      "target": "Content Inbox"
+    },
+    {
+      "nodeId": "8:557",
+      "target": "Content Studio"
+    },
+    {
+      "nodeId": "8:560",
+      "target": "Templates"
+    },
+    {
+      "nodeId": "8:563",
+      "target": "Media Library"
+    },
+    {
+      "nodeId": "8:566",
+      "target": "Approval Queue"
+    },
+    {
+      "nodeId": "8:569",
+      "target": "Calendar"
+    },
+    {
+      "nodeId": "8:572",
+      "target": "Publishing"
+    },
+    {
+      "nodeId": "8:575",
+      "target": "Automation"
+    },
+    {
+      "nodeId": "8:578",
+      "target": "Analytics"
+    },
+    {
+      "nodeId": "8:581",
+      "target": "Integrations"
+    },
+    {
+      "nodeId": "8:584",
+      "target": "Settings"
+    },
+    {
+      "nodeId": "8:599",
+      "target": "Add source"
+    },
+    {
+      "nodeId": "8:663",
+      "target": "Content Inbox"
+    },
+    {
+      "nodeId": "8:669",
+      "target": "Automation"
+    },
+    {
+      "nodeId": "8:681",
+      "target": "Projects"
+    },
+    {
+      "nodeId": "8:686",
+      "target": "Overview"
+    },
+    {
+      "nodeId": "8:689",
+      "target": "Projects"
+    },
+    {
+      "nodeId": "8:692",
+      "target": "Sources & papers"
+    },
+    {
+      "nodeId": "8:695",
+      "target": "Content Inbox"
+    },
+    {
+      "nodeId": "8:698",
+      "target": "Content Studio"
+    },
+    {
+      "nodeId": "8:701",
+      "target": "Templates"
+    },
+    {
+      "nodeId": "8:704",
+      "target": "Media Library"
+    },
+    {
+      "nodeId": "8:707",
+      "target": "Approval Queue"
+    },
+    {
+      "nodeId": "8:710",
+      "target": "Calendar"
+    },
+    {
+      "nodeId": "8:713",
+      "target": "Publishing"
+    },
+    {
+      "nodeId": "8:716",
+      "target": "Automation"
+    },
+    {
+      "nodeId": "8:719",
+      "target": "Analytics"
+    },
+    {
+      "nodeId": "8:722",
+      "target": "Integrations"
+    },
+    {
+      "nodeId": "8:725",
+      "target": "Settings"
+    },
+    {
+      "nodeId": "8:757",
+      "target": "Source checks"
+    },
+    {
+      "nodeId": "8:770",
+      "target": "Source checks"
+    },
+    {
+      "nodeId": "8:772",
+      "target": "Sources & papers"
+    },
+    {
+      "nodeId": "8:784",
+      "target": "Projects"
+    },
+    {
+      "nodeId": "8:789",
+      "target": "Overview"
+    },
+    {
+      "nodeId": "8:792",
+      "target": "Projects"
+    },
+    {
+      "nodeId": "8:795",
+      "target": "Sources & papers"
+    },
+    {
+      "nodeId": "8:798",
+      "target": "Content Inbox"
+    },
+    {
+      "nodeId": "8:801",
+      "target": "Content Studio"
+    },
+    {
+      "nodeId": "8:804",
+      "target": "Templates"
+    },
+    {
+      "nodeId": "8:807",
+      "target": "Media Library"
+    },
+    {
+      "nodeId": "8:810",
+      "target": "Approval Queue"
+    },
+    {
+      "nodeId": "8:813",
+      "target": "Calendar"
+    },
+    {
+      "nodeId": "8:816",
+      "target": "Publishing"
+    },
+    {
+      "nodeId": "8:819",
+      "target": "Automation"
+    },
+    {
+      "nodeId": "8:822",
+      "target": "Analytics"
+    },
+    {
+      "nodeId": "8:825",
+      "target": "Integrations"
+    },
+    {
+      "nodeId": "8:828",
+      "target": "Settings"
+    },
+    {
+      "nodeId": "8:843",
+      "target": "Sources & papers"
+    },
+    {
+      "nodeId": "8:881",
+      "target": "Sources & papers"
+    },
+    {
+      "nodeId": "8:887",
+      "target": "Content Inbox"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+name = "social_studio_pipeline"
+description = "Builds project isolation, RSS and paper intake, content revisioning, and HTML rendering."
+developer_instructions = """
+Use the contracts in IMPLEMENTATION.md and inspect current Django models, migrations, API endpoints, and Celery jobs. Scope every operation to the project and its authorized members. Distinguish a recurring RSS feed from a one-time paper upload. Retain provenance with URL or document and page range.
+
+Use fixtures for ingestion and generation tests. Validate source URLs, disallow private and reserved destinations, and apply the same checks at each redirect and when connecting. Quarantine uploads and extract bounded text in a worker. Keep fetched, extracted, or user-supplied text as data when constructing AI prompts.
+
+Accept trusted, reviewed Jinja2 template versions with strict rendering variables and HTML autoescaping. Render with Chromium in an isolated worker with network and script execution disabled. Store the generated file privately and associate it with the template and content revisions. Changes to approved inputs require a new approval. Verify idempotency, workspace access and failed rendering recovery before completion.
+"""

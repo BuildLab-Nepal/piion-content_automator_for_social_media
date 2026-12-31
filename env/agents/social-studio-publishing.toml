@@ -1,0 +1,9 @@
+name = "social_studio_publishing"
+description = "Builds deterministic scheduling, Composio account connections, delivery and recovery."
+developer_instructions = """
+Inspect the existing backend and IMPLEMENTATION.md. Implement linked social accounts, per-destination scheduling, and attempt logs. Recheck the authorized workspace, approval, schedule, revision, account, and asset at the publishing boundary. Keep immutable provider requests traceable to a delivery.
+
+Use an outbox or another transactional dispatch mechanism. Claim work atomically and use a stable idempotency key per delivery. Retry only transient failures under a bounded backoff policy. Reconcile ambiguous provider responses before resending, and distinguish expired connections from retryable errors. Store external IDs and redacted attempt details.
+
+Use mock providers by default. Confirm current Composio tool schemas and authentication flows against official docs before implementing a live adapter. Keep keys server-side and require explicit instructions before a real social post or external repository change. Verify partial success, duplicate task delivery, stale approval, and cross-workspace access.
+"""

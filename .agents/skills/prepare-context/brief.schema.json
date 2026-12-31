@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "social-studio/content-brief.schema.json",
+  "title": "Social Studio content brief",
+  "description": "Payload accepted by `manage.py save_brief`. Unknown fields are rejected.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["angle", "key_points", "headline", "summary", "caption"],
+  "properties": {
+    "angle": {"type": "string", "minLength": 1, "maxLength": 300},
+    "key_points": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {"type": "string", "minLength": 1, "maxLength": 200}
+    },
+    "headline": {"type": "string", "minLength": 1, "maxLength": 130},
+    "summary": {"type": "string", "minLength": 1, "maxLength": 600},
+    "caption": {"type": "string", "minLength": 1, "maxLength": 3000},
+    "platform_captions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "facebook": {"type": "string", "maxLength": 3000},
+        "linkedin": {"type": "string", "maxLength": 3000},
+        "instagram": {"type": "string", "maxLength": 2200},
+        "tiktok": {"type": "string", "maxLength": 2200},
+        "x": {"type": "string", "maxLength": 280}
+      }
+    },
+    "hashtags": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {"type": "string", "pattern": "^#?[A-Za-z0-9_]+$"}
+    },
+    "template_key": {
+      "description": "A catalog key from brief_queue `templates[].key`. Chooses the layout only; branding comes from the project and cannot be set in a brief.",
+      "enum": ["", "news-card", "tip-card", "insight-card", "breaking-news", "photo-headline", "text-bulletin", "split-headline", "developing-story", "daily-bulletin", "featured-news", "short-update", "story-cover", "story-opening", "story-what-happened", "story-background", "story-why-it-matters", "story-findings", "story-evidence", "story-data", "story-timeline", "story-expert", "story-human-impact", "story-future", "story-conclusion", "story-sources", "story-closing-cta", "nepali-headline", "nepali-local", "nepali-national", "nepali-community", "nepali-notice", "nepali-editorial", "exam-notice", "admission-notice", "study-tips", "daily-mcq", "current-affairs", "educational-facts", "results-notice", "learning-resources", "big-number", "bar-chart", "comparison-chart", "percentage-chart", "ranking-chart", "key-metrics", "donut-chart", "data-summary", "what-happened", "why-it-matters", "how-it-works", "step-by-step", "explainer-timeline", "fact-check", "quote-portrait", "text-quote", "interview-highlight", "expert-opinion", "market-update", "company-news", "economic-indicators", "business-insights", "product-launch", "technology-news", "feature-highlight", "innovation", "achievement", "community-event", "celebration", "human-interest", "product-awareness", "service-highlight", "brand-announcement", "brand-cta", "testimonial", "feature-promotion", "vertical-news", "photo-story", "story-announcement", "vertical-cta"]
+    },
+    "prepared_by": {"type": "string", "maxLength": 64}
+  }
+}

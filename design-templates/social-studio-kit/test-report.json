@@ -1,0 +1,30 @@
+{
+  "templates": 80,
+  "distinct_html": 80,
+  "passing_cases": 864,
+  "failed_cases": [],
+  "editorial_categories": {
+    "News & Updates": 8,
+    "In-Depth Stories": 15,
+    "Nepali News": 6,
+    "Education": 8,
+    "Data & Statistics": 8,
+    "Explainers": 6,
+    "Quotes & Interviews": 4,
+    "Business & Economy": 4,
+    "Technology": 4,
+    "Community & Lifestyle": 4,
+    "Brand & Promotional": 6,
+    "Social Stories": 4
+  },
+  "checks": [
+    "isolated Chromium",
+    "requested dimensions",
+    "source allowlist",
+    "text and canvas overflow",
+    "English and Nepali",
+    "short and long text",
+    "missing and inline raster",
+    "brand color"
+  ]
+}

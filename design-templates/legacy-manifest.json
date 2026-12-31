@@ -1,0 +1,413 @@
+{
+  "editable_properties_schema_version": 1,
+  "templates": [
+    {
+      "id": "news-card",
+      "name": "News & updates",
+      "html": "news-card.html",
+      "formats": [
+        "square",
+        "portrait",
+        "landscape"
+      ],
+      "default_format": "square",
+      "fields": [
+        "title",
+        "summary",
+        "source"
+      ],
+      "brand_fields": [
+        "brand.name",
+        "brand.tagline",
+        "brand.logo_url",
+        "brand.secondary_logo_url",
+        "brand.primary_color",
+        "brand.secondary_color",
+        "brand.background_color",
+        "brand.text_color",
+        "brand.website",
+        "brand.phone",
+        "brand.email",
+        "brand.address",
+        "brand.handles",
+        "brand.font_stack"
+      ],
+      "editable_properties": [
+        {
+          "key": "settings.logo_position",
+          "type": "enum",
+          "default": "left",
+          "options": [
+            "left",
+            "center",
+            "right"
+          ],
+          "label": "Logo placement"
+        },
+        {
+          "key": "settings.show_logo",
+          "type": "boolean",
+          "default": true,
+          "label": "Show logo"
+        },
+        {
+          "key": "settings.show_tagline",
+          "type": "boolean",
+          "default": true,
+          "label": "Show tagline"
+        },
+        {
+          "key": "settings.show_footer",
+          "type": "boolean",
+          "default": true,
+          "label": "Show brand footer"
+        },
+        {
+          "key": "settings.show_contact",
+          "type": "boolean",
+          "default": true,
+          "label": "Show contact details"
+        },
+        {
+          "key": "settings.show_handles",
+          "type": "boolean",
+          "default": false,
+          "label": "Show social handles"
+        },
+        {
+          "key": "settings.use_brand_colors",
+          "type": "boolean",
+          "default": false,
+          "label": "Use brand background, text and secondary colors"
+        },
+        {
+          "key": "settings.format",
+          "type": "enum",
+          "default": "square",
+          "options": [
+            "square",
+            "portrait",
+            "landscape"
+          ],
+          "label": "Format"
+        },
+        {
+          "key": "brand.name",
+          "type": "text",
+          "default": null,
+          "label": "Brand name"
+        },
+        {
+          "key": "brand.primary_color",
+          "type": "color",
+          "default": null,
+          "label": "Primary color"
+        },
+        {
+          "key": "brand.secondary_color",
+          "type": "color",
+          "default": null,
+          "label": "Secondary color"
+        },
+        {
+          "key": "brand.background_color",
+          "type": "color",
+          "default": null,
+          "label": "Background color"
+        },
+        {
+          "key": "brand.text_color",
+          "type": "color",
+          "default": null,
+          "label": "Text color"
+        },
+        {
+          "key": "brand.font_key",
+          "type": "font",
+          "default": null,
+          "options": [
+            "inter",
+            "system",
+            "serif",
+            "rounded",
+            "mono",
+            "devanagari"
+          ],
+          "label": "Typography"
+        }
+      ]
+    },
+    {
+      "id": "tip-card",
+      "name": "Educational tips",
+      "html": "tip-card.html",
+      "formats": [
+        "square",
+        "portrait",
+        "landscape"
+      ],
+      "default_format": "square",
+      "fields": [
+        "title",
+        "summary",
+        "source"
+      ],
+      "brand_fields": [
+        "brand.name",
+        "brand.tagline",
+        "brand.logo_url",
+        "brand.secondary_logo_url",
+        "brand.primary_color",
+        "brand.secondary_color",
+        "brand.background_color",
+        "brand.text_color",
+        "brand.website",
+        "brand.phone",
+        "brand.email",
+        "brand.address",
+        "brand.handles",
+        "brand.font_stack"
+      ],
+      "editable_properties": [
+        {
+          "key": "settings.logo_position",
+          "type": "enum",
+          "default": "left",
+          "options": [
+            "left",
+            "center",
+            "right"
+          ],
+          "label": "Logo placement"
+        },
+        {
+          "key": "settings.show_logo",
+          "type": "boolean",
+          "default": true,
+          "label": "Show logo"
+        },
+        {
+          "key": "settings.show_tagline",
+          "type": "boolean",
+          "default": true,
+          "label": "Show tagline"
+        },
+        {
+          "key": "settings.show_footer",
+          "type": "boolean",
+          "default": true,
+          "label": "Show brand footer"
+        },
+        {
+          "key": "settings.show_contact",
+          "type": "boolean",
+          "default": true,
+          "label": "Show contact details"
+        },
+        {
+          "key": "settings.show_handles",
+          "type": "boolean",
+          "default": false,
+          "label": "Show social handles"
+        },
+        {
+          "key": "settings.use_brand_colors",
+          "type": "boolean",
+          "default": false,
+          "label": "Use brand background, text and secondary colors"
+        },
+        {
+          "key": "settings.format",
+          "type": "enum",
+          "default": "square",
+          "options": [
+            "square",
+            "portrait",
+            "landscape"
+          ],
+          "label": "Format"
+        },
+        {
+          "key": "brand.name",
+          "type": "text",
+          "default": null,
+          "label": "Brand name"
+        },
+        {
+          "key": "brand.primary_color",
+          "type": "color",
+          "default": null,
+          "label": "Primary color"
+        },
+        {
+          "key": "brand.secondary_color",
+          "type": "color",
+          "default": null,
+          "label": "Secondary color"
+        },
+        {
+          "key": "brand.background_color",
+          "type": "color",
+          "default": null,
+          "label": "Background color"
+        },
+        {
+          "key": "brand.text_color",
+          "type": "color",
+          "default": null,
+          "label": "Text color"
+        },
+        {
+          "key": "brand.font_key",
+          "type": "font",
+          "default": null,
+          "options": [
+            "inter",
+            "system",
+            "serif",
+            "rounded",
+            "mono",
+            "devanagari"
+          ],
+          "label": "Typography"
+        }
+      ]
+    },
+    {
+      "id": "insight-card",
+      "name": "Statistics & insights",
+      "html": "insight-card.html",
+      "formats": [
+        "square",
+        "portrait",
+        "landscape"
+      ],
+      "default_format": "square",
+      "fields": [
+        "title",
+        "summary",
+        "source"
+      ],
+      "brand_fields": [
+        "brand.name",
+        "brand.tagline",
+        "brand.logo_url",
+        "brand.secondary_logo_url",
+        "brand.primary_color",
+        "brand.secondary_color",
+        "brand.background_color",
+        "brand.text_color",
+        "brand.website",
+        "brand.phone",
+        "brand.email",
+        "brand.address",
+        "brand.handles",
+        "brand.font_stack"
+      ],
+      "editable_properties": [
+        {
+          "key": "settings.logo_position",
+          "type": "enum",
+          "default": "left",
+          "options": [
+            "left",
+            "center",
+            "right"
+          ],
+          "label": "Logo placement"
+        },
+        {
+          "key": "settings.show_logo",
+          "type": "boolean",
+          "default": true,
+          "label": "Show logo"
+        },
+        {
+          "key": "settings.show_tagline",
+          "type": "boolean",
+          "default": true,
+          "label": "Show tagline"
+        },
+        {
+          "key": "settings.show_footer",
+          "type": "boolean",
+          "default": true,
+          "label": "Show brand footer"
+        },
+        {
+          "key": "settings.show_contact",
+          "type": "boolean",
+          "default": true,
+          "label": "Show contact details"
+        },
+        {
+          "key": "settings.show_handles",
+          "type": "boolean",
+          "default": false,
+          "label": "Show social handles"
+        },
+        {
+          "key": "settings.use_brand_colors",
+          "type": "boolean",
+          "default": false,
+          "label": "Use brand background, text and secondary colors"
+        },
+        {
+          "key": "settings.format",
+          "type": "enum",
+          "default": "square",
+          "options": [
+            "square",
+            "portrait",
+            "landscape"
+          ],
+          "label": "Format"
+        },
+        {
+          "key": "brand.name",
+          "type": "text",
+          "default": null,
+          "label": "Brand name"
+        },
+        {
+          "key": "brand.primary_color",
+          "type": "color",
+          "default": null,
+          "label": "Primary color"
+        },
+        {
+          "key": "brand.secondary_color",
+          "type": "color",
+          "default": null,
+          "label": "Secondary color"
+        },
+        {
+          "key": "brand.background_color",
+          "type": "color",
+          "default": null,
+          "label": "Background color"
+        },
+        {
+          "key": "brand.text_color",
+          "type": "color",
+          "default": null,
+          "label": "Text color"
+        },
+        {
+          "key": "brand.font_key",
+          "type": "font",
+          "default": null,
+          "options": [
+            "inter",
+            "system",
+            "serif",
+            "rounded",
+            "mono",
+            "devanagari"
+          ],
+          "label": "Typography"
+        }
+      ]
+    }
+  ]
+}
