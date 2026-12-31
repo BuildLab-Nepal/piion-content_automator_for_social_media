@@ -1,7 +1,7 @@
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:C8102E,100:161B22&height=240&section=header&text=Social%20Studio&fontSize=65&fontColor=FFFFFF&animation=fadeIn&fontAlignY=36&desc=Create.%20Approve.%20Publish.&descAlignY=60&descSize=21" width="100%" alt="Social Studio"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:C8102E,100:161B22&height=240&section=header&text=Piion&fontSize=65&fontColor=FFFFFF&animation=fadeIn&fontAlignY=36&desc=Create.%20Approve.%20Publish.&descAlignY=60&descSize=21" width="100%" alt="Piion"/>
 
 <a href="https://github.com/BuildLab-Nepal">
 <img src="https://img.shields.io/badge/A_PRODUCT_BY-BUILDLAB_NEPAL-C8102E?style=for-the-badge" alt="BuildLab Nepal"/>
@@ -9,7 +9,7 @@
 
 <br/><br/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1800&color=C8102E&center=true&vCenter=true&width=850&lines=From+Information+to+Meaningful+Content.;Create.+Review.+Approve.+Publish.;Your+Content.+Your+Brand.+Your+Control.;Open+Source.+Self-Hosted.+Human-Approved." alt="Social Studio"/>
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1800&color=C8102E&center=true&vCenter=true&width=850&lines=From+Information+to+Meaningful+Content.;Create.+Review.+Approve.+Publish.;Your+Content.+Your+Brand.+Your+Control.;Open+Source.+Self-Hosted.+Human-Approved." alt="Piion"/>
 
 **An open-source, self-hosted social media content automation platform.**
 
@@ -67,7 +67,7 @@ Transform RSS articles and research papers into branded social media content thr
 ---
 
 > [!WARNING]
-> **Social Studio is currently in early development (v0.1.0).**
+> **Piion is currently in early development (v0.1.0).**
 >
 > The project provides a working local demonstration of the content creation, approval and publishing workflow.
 >
@@ -77,19 +77,19 @@ Transform RSS articles and research papers into branded social media content thr
 
 ## Overview
 
-**Social Studio** is an open-source content automation platform developed by [BuildLab Nepal](https://github.com/BuildLab-Nepal).
+**Piion** is an open-source content automation platform developed by [BuildLab Nepal](https://github.com/BuildLab-Nepal).
 
 It is designed to bring content discovery, editorial preparation, branded design, human approvals and social media publishing into one connected workspace.
 
 Organizations, educational institutions, publishers and content teams can transform information from approved RSS feeds and PDF papers into visually consistent social media content.
 
-Unlike fully autonomous publishing systems, Social Studio keeps people in control. Every post requires human approval before it can be scheduled or published.
+Unlike fully autonomous publishing systems, Piion keeps people in control. Every post requires human approval before it can be scheduled or published.
 
 Automation supports the editorial process. It does not replace human judgment.
 
 ---
 
-## Why Social Studio?
+## Why Piion?
 
 <table>
 <tr>
@@ -140,7 +140,7 @@ Review and approve an exact content revision before publishing it to connected s
 
 ### From information to visually consistent content.
 
-Social Studio includes a collection of editorial design layouts for different content categories and publishing formats.
+Piion includes a collection of editorial design layouts for different content categories and publishing formats.
 
 <div align="center">
 
@@ -381,7 +381,7 @@ Connect social media accounts through Composio.
 
 ## Content Automation Workflow
 
-Social Studio follows a human-in-the-loop editorial pipeline.
+Piion follows a human-in-the-loop editorial pipeline.
 
 ```mermaid
 flowchart TD
@@ -436,7 +436,7 @@ class L,M,N,O,P,Q,R,S publish
 
 ## Design Template Ecosystem
 
-Social Studio uses reusable HTML-based templates rather than a single fixed social media design.
+Piion uses reusable HTML-based templates rather than a single fixed social media design.
 
 Each project can select a layout and apply its own branding.
 
@@ -516,7 +516,7 @@ Each saved template version retains its original HTML.
 
 ## Architecture
 
-Social Studio follows a modular architecture with a Next.js frontend, Django backend, local database, rendering services and separate publishing workers.
+Piion follows a modular architecture with a Next.js frontend, Django backend, local database, rendering services and separate publishing workers.
 
 The following diagram provides a conceptual overview of the current system.
 
@@ -635,7 +635,7 @@ For detailed system architecture and implementation decisions, see:
 
 ## Repository Layout
 
-Social Studio separates its application code, design collection, configuration and project documentation.
+Piion separates its application code, design collection, configuration and project documentation.
 
 <details>
 <summary><b>Explore the repository structure</b></summary>
@@ -643,7 +643,7 @@ Social Studio separates its application code, design collection, configuration a
 <br/>
 
 ```text
-social-studio/
+piion-content_automator_for_social_media/
 ├── backend/
 │   ├── Django REST API
 │   ├── Workspace services
@@ -771,7 +771,7 @@ SOCIAL_STUDIO_API_ORIGIN=http://127.0.0.1:8000 npm --prefix frontend run dev -- 
 <div align="center">
 
 <a href="http://127.0.0.1:3000">
-<img src="https://img.shields.io/badge/OPEN_SOCIAL_STUDIO-C8102E?style=for-the-badge&logo=googlechrome&logoColor=white"/>
+<img src="https://img.shields.io/badge/OPEN_PIION-C8102E?style=for-the-badge&logo=googlechrome&logoColor=white"/>
 </a>
 
 </div>
@@ -780,7 +780,7 @@ SOCIAL_STUDIO_API_ORIGIN=http://127.0.0.1:8000 npm --prefix frontend run dev -- 
 
 | Service | Address |
 | :--- | :--- |
-| Social Studio | [localhost:3000](http://127.0.0.1:3000) |
+| Piion | [localhost:3000](http://127.0.0.1:3000) |
 | Django API | [localhost:8000](http://127.0.0.1:8000) |
 | Workspace API | [localhost:3000/api/workspaces/](http://127.0.0.1:3000/api/workspaces/) |
 
@@ -956,7 +956,7 @@ For automated refresh, configure the command in your local or deployment job run
 
 ## Image Rendering
 
-Social Studio can convert HTML content drafts into PNG images using an optional browser-based renderer.
+Piion can convert HTML content drafts into PNG images using an optional browser-based renderer.
 
 <div align="center">
 
@@ -1111,7 +1111,7 @@ Publishing is not implemented in this release.
 
 ## Connect Social Accounts
 
-Social Studio uses [Composio](https://composio.dev) to manage supported social media integrations.
+Piion uses [Composio](https://composio.dev) to manage supported social media integrations.
 
 Composio is a third-party service and requires its own account and API key.
 
@@ -1137,7 +1137,7 @@ Never commit an actual API key to the repository.
 2. Select the desired social platform.
 3. Open the Composio authorization link.
 4. Complete the provider sign-in process.
-5. Return to Social Studio.
+5. Return to Piion.
 6. Refresh and confirm the displayed account.
 
 The selected account belongs to the active workspace.
@@ -1220,7 +1220,7 @@ For provider-specific setup, refer to:
 - [TikTok Toolkit](https://docs.composio.dev/toolkits/tiktok)
 
 > [!NOTE]
-> Social Studio uses a consistent Composio identity for each workspace.
+> Piion uses a consistent Composio identity for each workspace.
 >
 > Set a stable, unique `SOCIAL_STUDIO_COMPOSIO_NAMESPACE` before connecting accounts if the SQLite database path may change.
 
@@ -1228,7 +1228,7 @@ For provider-specific setup, refer to:
 
 ## Approval and Publishing
 
-Social Studio is designed around explicit human approval.
+Piion is designed around explicit human approval.
 
 A submitted revision must be reviewed before it becomes eligible for publishing.
 
@@ -1381,7 +1381,7 @@ Uncertain outcomes are never retried automatically because repeating the request
 
 ## Workspace Access Control
 
-Social Studio provides role-based access within individual project workspaces.
+Piion provides role-based access within individual project workspaces.
 
 <table>
 <tr>
@@ -1488,7 +1488,7 @@ Membership changes take effect on the next request.
 
 ## Agent-Assisted Editorial Workflow
 
-Social Studio supports coding-agent-assisted preparation of editorial briefs.
+Piion supports coding-agent-assisted preparation of editorial briefs.
 
 <div align="center">
 
@@ -1735,7 +1735,7 @@ Never commit:
 > [!CAUTION]
 > Self-hosting does not automatically make a deployment production-ready.
 >
-> Social Studio currently has early-stage database and rendering limitations. Live social integrations also depend on an external service.
+> Piion currently has early-stage database and rendering limitations. Live social integrations also depend on an external service.
 
 ### Report a Security Issue
 
@@ -1754,7 +1754,7 @@ Open an issue requesting private contact with the maintainers and leave sensitiv
 
 </div>
 
-Social Studio currently provides a working local demonstration of its core editorial workflow.
+Piion currently provides a working local demonstration of its core editorial workflow.
 
 ### Implemented Capabilities
 
@@ -1931,7 +1931,7 @@ Include screenshots for interface changes and test results for behavioral change
 
 ## License
 
-Social Studio is licensed under the [Apache License 2.0](LICENSE).
+Piion is licensed under the [Apache License 2.0](LICENSE).
 
 Unless otherwise stated, contributions submitted to this project are covered by the same license.
 
